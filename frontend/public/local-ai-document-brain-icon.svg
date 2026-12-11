@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>Local AI — document and brain</title>
+  <defs>
+    <linearGradient id="paper" x1="34" y1="93" x2="139" y2="218" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F8FC"/><stop offset="1" stop-color="#C9D7E3"/>
+    </linearGradient>
+  </defs>
+  <!-- Brain with two clear hemispheres and visible folds -->
+  <g stroke="#22D3EE" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M119 69C111 56 116 40 130 35C136 19 157 16 168 28C181 18 201 27 202 43C216 48 220 65 211 76C221 88 215 105 202 110C205 126 191 139 176 135C166 147 148 144 141 132C127 133 117 121 121 108C108 98 109 81 119 69Z"/>
+    <path d="M161 31C151 43 154 55 163 62C150 72 151 87 163 95C153 107 158 120 169 132" stroke="#67E8F9" stroke-width="5"/>
+    <path d="M128 47C139 43 148 49 147 60M121 76C133 69 143 76 140 87M128 111C139 104 148 110 147 120M180 39C171 48 174 58 185 63M193 76C181 72 174 80 178 91M193 112C181 108 174 116 178 126" stroke="#67E8F9" stroke-width="4.5"/>
+  </g>
+  <!-- Neural connection nodes -->
+  <g stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round">
+    <path d="M194 32L211 20H224M211 20V11M210 91H232M195 133L208 146V156"/>
+  </g>
+  <g fill="#22D3EE"><circle cx="226" cy="20" r="4.5"/><circle cx="233" cy="91" r="4.5"/><circle cx="208" cy="156" r="4.5"/></g>
+  <!-- Document in front -->
+  <path d="M30 78A10 10 0 0 1 40 68H104L141 105V210A10 10 0 0 1 131 220H40A10 10 0 0 1 30 210V78Z" fill="url(#paper)"/>
+  <path d="M104 68V96A9 9 0 0 0 113 105H141" stroke="#91A0B1" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M49 126H117M49 148H117M49 170H104M49 192H92" stroke="#273B4A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M49 98H79" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+</svg>
