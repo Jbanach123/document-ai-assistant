@@ -1,15 +1,18 @@
+import os
 import ollama
 import httpx
 
 MODEL_NAME = "qwen2.5:3b"
+OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 
+client = ollama.Client(host=OLLAMA_HOST)
 
 def generate_response(prompt: str) -> str:
     """
     Generate a response using a local Ollama model.
     """
     try:
-        response = ollama.chat(
+        response = client.chat(
             model=MODEL_NAME,
             messages=[
                 {

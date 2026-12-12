@@ -1,5 +1,6 @@
 from pathlib import Path
 from uuid import uuid4
+import os
 
 from app.document_processor import process_document
 from app.vector_store import add_chunks, delete_document
@@ -7,8 +8,15 @@ from app.vector_store import add_chunks, delete_document
 
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
-UPLOAD_DIR = Path("uploads")
-UPLOAD_DIR.mkdir(exist_ok=True)
+DATA_DIR = Path(
+    os.getenv(
+        "DATA_DIR",
+        str(Path(__file__).resolve().parent.parent)
+    )
+)
+
+UPLOAD_DIR = DATA_DIR / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 class UnsupportedFileTypeError(ValueError):
     pass

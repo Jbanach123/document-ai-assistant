@@ -21,7 +21,7 @@ from app.schemas import (
 
 # Initialize FastAPI application
 app = FastAPI(
-    title="Mini Local AI Assistant",
+    title="Document AI Assistant",
     description="Local RAG application for querying documents",
     version="0.1.0"
 )
@@ -29,7 +29,10 @@ app = FastAPI(
 # Configure CORS middleware to allow requests from the frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=[
+        "http://localhost",
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -40,7 +43,7 @@ app.add_middleware(
 async def health_check():
     return {
         "status": "healthy",
-        "application": "Mini Local AI Assistant"
+        "application": "Document AI Assistant"
     }
 
 # Upload document endpoint

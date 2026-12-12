@@ -18,7 +18,7 @@ import AppLogo from "./components/AppLogo";
 function App() {
   // State
   const [selectedDocument, setSelectedDocument] = useState<string | null>(null);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [, setSelectedFile] = useState<File | null>(null);
   const [documents, setDocuments] = useState<Document[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);

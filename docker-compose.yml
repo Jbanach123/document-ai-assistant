@@ -1,0 +1,39 @@
+name: document-ai-assistant
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: document-ai-assistant-backend
+    environment:
+      DATA_DIR: /data
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - backend_data:/data
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: document-ai-assistant-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  backend_data:

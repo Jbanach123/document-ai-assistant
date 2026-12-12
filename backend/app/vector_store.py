@@ -1,13 +1,25 @@
 import chromadb
+import os
 
 from app.embeddings import generate_embeddings
 from pathlib import Path
 
 
-UPLOAD_DIR = Path("uploads")
+DATA_DIR = Path(
+    os.getenv(
+        "DATA_DIR",
+        str(Path(__file__).resolve().parent.parent)
+    )
+)
+
+UPLOAD_DIR = DATA_DIR / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+CHROMA_DIR = DATA_DIR / "chroma_db"
+CHROMA_DIR.mkdir(parents=True, exist_ok=True)
 
 # Create a persistent database
-client = chromadb.PersistentClient(path="./chroma_db")
+client = chromadb.PersistentClient(path=str(CHROMA_DIR))
 
 # Create or load a collection
 collection = client.get_or_create_collection(

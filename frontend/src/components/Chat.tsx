@@ -30,7 +30,7 @@ function Chat({
   const [expandedSources, setExpandedSources] = useState<Set<string>>(
     new Set(),
   );
-  const [failedQuery, setFailedQuery] = useState<string | null>(null);
+  const [, setFailedQuery] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
